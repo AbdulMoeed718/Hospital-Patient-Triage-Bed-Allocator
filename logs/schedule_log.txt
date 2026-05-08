@@ -1,0 +1,58 @@
+--- SHORTEST JOB FIRST (SJF) ---
+Gantt Chart: [0] == (P103) == [3] == (P105) == [7] == (P104) == [12] == (P101) == [18] == (P102) == [27]P103 | Priority: 4 | Burst: 3 | Wait: 0 | TAT: 3
+P105 | Priority: 1 | Burst: 4 | Wait: 3 | TAT: 7
+P104 | Priority: 3 | Burst: 5 | Wait: 7 | TAT: 12
+P101 | Priority: 2 | Burst: 6 | Wait: 12 | TAT: 18
+P102 | Priority: 1 | Burst: 9 | Wait: 18 | TAT: 27
+
+Avg Wait: 8.00 | Avg TAT: 13.40
+
+--- PRIORITY-BASED ALLOCATION ---
+Gantt Chart: [0] == (P102) == [9] == (P105) == [13] == (P101) == [19] == (P104) == [24] == (P103) == [27]P102 | Priority: 1 | Burst: 9 | Wait: 0 | TAT: 9
+P105 | Priority: 1 | Burst: 4 | Wait: 9 | TAT: 13
+P101 | Priority: 2 | Burst: 6 | Wait: 13 | TAT: 19
+P104 | Priority: 3 | Burst: 5 | Wait: 19 | TAT: 24
+P103 | Priority: 4 | Burst: 3 | Wait: 24 | TAT: 27
+
+Avg Wait: 13.00 | Avg TAT: 18.40
+
+[1;34m**********************************************************************
+* HOSPITAL PATIENT TRIAGE & BED ALLOCATOR                            *
+* ------------------------------------------------------------------ *
+* AUTHORS: 23F-0787 Nirmal Muskan| 23F-0509 Muhammad Abdullah | 23F-0532 Abdul Moeed *
+**********************************************************************
+[0m
+[1;33m[ SYSTEM ] Executing: SHORTEST JOB FIRST (SJF)[0m
+----------------------------------------------------------------------
+Timeline: [1;32m[0][0m == [1;36m(P103)[0m == [3] == [1;36m(P105)[0m == [7] == [1;36m(P104)[0m == [12] == [1;36m(P101)[0m == [18] == [1;36m(P102)[0m == [27]
+
+PATIENT      | PRIORITY   | BURST      | WAIT     | TAT     
+----------------------------------------------------------------------
+Patient 103  | P-4        | 3          | 0        | 3       
+Patient 105  | P-1        | 4          | 3        | 7       
+Patient 104  | P-3        | 5          | 7        | 12      
+Patient 101  | P-2        | 6          | 12       | 18      
+Patient 102  | P-1        | 9          | 18       | 27      
+----------------------------------------------------------------------
+[1;32mAverage Waiting Time    :[0m 8.00
+[1;32mAverage Turnaround Time :[0m 13.40
+----------------------------------------------------------------------
+
+[1;33m[ SYSTEM ] Executing: PRIORITY-BASED ALLOCATION[0m
+----------------------------------------------------------------------
+Timeline: [1;32m[0][0m == [1;36m(P102)[0m == [9] == [1;36m(P105)[0m == [13] == [1;36m(P101)[0m == [19] == [1;36m(P104)[0m == [24] == [1;36m(P103)[0m == [27]
+
+PATIENT      | PRIORITY   | BURST      | WAIT     | TAT     
+----------------------------------------------------------------------
+Patient 102  | P-1        | 9          | 0        | 9       
+Patient 105  | P-1        | 4          | 9        | 13      
+Patient 101  | P-2        | 6          | 13       | 19      
+Patient 104  | P-3        | 5          | 19       | 24      
+Patient 103  | P-4        | 3          | 24       | 27      
+----------------------------------------------------------------------
+[1;32mAverage Waiting Time    :[0m 13.00
+[1;32mAverage Turnaround Time :[0m 18.40
+----------------------------------------------------------------------
+
+[1;35m[ INFO ] Results successfully exported to logs/schedule_log.txt[0m
+
